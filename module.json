@@ -1,0 +1,29 @@
+{
+  "manifest": 1,
+  "id": "site-doctor",
+  "name": "Site Doctor",
+  "version": "0.1.0",
+  "description": "Audits your website like a paid SEO tool: crawls it politely and grades SEO, accessibility, broken links, security headers, trackers and performance, with plain-language fixes, reports to send your developer, and weekly re-checks.",
+  "author": "SINNON.NET",
+  "homepage": "https://github.com/VitaliKirpuChroma/agi-module-site-doctor",
+  "license": "MIT",
+  "run": ["python", "main.py"],
+  "needs": ["python"],
+  "ui": "/ui/",
+  "settings": [
+    {"key": "max_pages", "label": "Pages per audit", "type": "number", "default": "200", "help": "The most pages one audit crawls (1-5000)."},
+    {"key": "max_depth", "label": "Link depth", "type": "number", "default": "6", "help": "How many clicks from the start page the crawler goes."},
+    {"key": "crawl_delay_ms", "label": "Delay between requests (ms)", "type": "number", "default": "300", "help": "Pause between two requests to the same site, so it is never overloaded. robots.txt Crawl-delay is respected when longer."},
+    {"key": "timeout_s", "label": "Timeout (seconds)", "type": "number", "default": "15", "help": "How long to wait for a page before counting it as not answering."},
+    {"key": "check_external", "label": "Check links to other sites", "type": "toggle", "default": "true", "help": "Check that links to other websites still work (one request per second per site)."},
+    {"key": "max_external", "label": "Links to other sites per audit", "type": "number", "default": "150", "help": "The most external links checked per audit, the most-used first."},
+    {"key": "cert_warn_days", "label": "Certificate warning (days)", "type": "number", "default": "21", "help": "Warn when the site's TLS certificate expires within this many days."},
+    {"key": "score_drop", "label": "Score drop alert (points)", "type": "number", "default": "5", "help": "Send score_dropped when a site's score falls by at least this much since its last audit."},
+    {"key": "watch_days", "label": "Watch every (days)", "type": "number", "default": "7", "help": "Default days between re-audits of a watched site."}
+  ],
+  "events": [
+    {"type": "audit_done", "about": "An audit finished (text: site, grade, score and issue count; name: the site; key: the audit id)."},
+    {"type": "score_dropped", "about": "A site's score fell since its previous audit by at least the alert setting (text: before and after)."},
+    {"type": "cert_expiring", "about": "A site's TLS certificate expires within the warning days (text: days left)."}
+  ]
+}
